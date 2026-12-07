@@ -11,8 +11,8 @@ export interface AttributeUtilsOptions {
   serialize: (tokens: ReadonlyArray<string>) => string;
 }
 
-const DEFAULT_PARSER = (v: string): string[] => v.split(/\s+/);
-const DEFAULT_SERIALIZER = (t: ReadonlyArray<string>): string => t.join(' ');
+const DEFAULT_PARSER = (value: string): string[] => value.split(/\s+/);
+const DEFAULT_SERIALIZER = (tokens: ReadonlyArray<string>): string => tokens.join(' ');
 
 export function addAttributeToken(
   element: Element,
@@ -37,7 +37,7 @@ export function addAttributeToken(
 
   const lower = token.toLowerCase();
 
-  if (tokens.every((t) => t.toLowerCase() !== lower)) {
+  if (tokens.every((v) => v.toLowerCase() !== lower)) {
     tokens.push(token);
     element.setAttribute(name, serialize(tokens));
   }
@@ -80,7 +80,7 @@ export function removeAttributeToken(
   }
 
   const lower = token.toLowerCase();
-  const filtered = original.filter((t) => t.toLowerCase() !== lower);
+  const filtered = original.filter((v) => v.toLowerCase() !== lower);
   const filteredLength = filtered.length;
 
   if (filteredLength !== originalLength) {
